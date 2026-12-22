@@ -1,0 +1,7 @@
+# Scripts sempre com quebra de linha LF (bash e python quebram com CRLF no Windows)
+*.sh   text eol=lf
+*.py   text eol=lf
+*.mjs  text eol=lf
+*.css  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
