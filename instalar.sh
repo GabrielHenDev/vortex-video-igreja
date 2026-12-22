@@ -31,7 +31,8 @@ if [ "${1:-}" = "--captura" ]; then
 fi
 
 echo "Sons (sintetizados), fontes e logos…"
-"$PY" sons/gerar_sons.py sons/kit >/dev/null && ok "kit de sons em sons/kit/"
+if [ -f sons/kit/trilha.wav ] && [ -f sons/kit/whoosh.wav ]; then ok "kit de sons já incluído em sons/kit/ (trilha + efeitos)"
+else "$PY" sons/gerar_sons.py sons/kit >/dev/null && ok "kit de sons gerado em sons/kit/"; fi
 mkdir -p fonts
 for w in 400 500 600 700 800; do
   [ -f fonts/inter-$w.woff2 ] || curl -sL -o fonts/inter-$w.woff2 "https://cdn.jsdelivr.net/npm/@fontsource/inter@5/files/inter-latin-$w-normal.woff2"

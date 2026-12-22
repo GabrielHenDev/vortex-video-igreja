@@ -3,12 +3,12 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
-sons/kit/
 fonts/
 logos/
 captura/node_modules/
 *.mp4
 *.mov
 *.wav
+!sons/kit/*.wav
 projetos/
 .venv/

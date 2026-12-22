@@ -140,6 +140,21 @@ sons/gerar_sons.py    kit de efeitos e trilha, sintetizados
 exemplos/vinheta/     vinheta do canal + música eletrônica sintetizada
 ```
 
+## Sons incluídos (`sons/kit/`)
+
+Todos sintetizados por código (`sons/gerar_sons.py`, semente fixa) — sem direitos autorais de terceiros, livres pra usar nos vídeos.
+
+| Arquivo | O que é | Onde entra |
+|---|---|---|
+| `trilha.wav` | trilha de fundo: pad grave + pulso leve, 100 bpm, 4,5 min, sem melodia | o vídeo todo, volume 0,16 por baixo da voz |
+| `whoosh.wav`, `whoosh_curto.wav`, `swish.wav` | passagem de ar | entrada/saída de lettering, painel e card |
+| `impacto_grave.wav` | batida grave | zoom seco na palavra forte |
+| `check.wav` | confirmação | o ✓ do painel |
+| `clique.wav`, `clique2.wav` | clique | passos do painel, cursor |
+| `digitacao_*.wav`, `contador_*.wav` | teclado / contador | texto digitando, número subindo |
+
+Já vêm no repositório; o `instalar.sh` só gera de novo se a pasta estiver vazia.
+
 ## Créditos e licenças
 
 - **Baseado no [Vórtex Edição de Vídeo](https://github.com/matheustillimt-tech/vortex-edicao)**, MIT © Grupo Vórtex (veja `LICENSE`, mantida como no original). As mudanças do modo igreja e de Windows seguem a mesma licença MIT.
