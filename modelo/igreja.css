@@ -1,0 +1,51 @@
+/* KIT IGREJA (igreja.py) · cena por cima do vídeo, versículo, série e encerramento — vidro escuro, destaque na cor da marca */
+
+/* véu: escurece e desfoca só o lado do painel (a máscara some antes do pregador) */
+.ig-veu{position:absolute;inset:0;z-index:9;pointer-events:none}
+.ig-veu>.in{position:absolute;inset:0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+
+/* painel de vidro escuro com plano que corre */
+.ig-sobre{position:absolute;inset:0;z-index:11}
+.ig-sobre>.in{position:absolute;overflow:hidden;border-radius:34px;color:#f4f4f6;perspective:1600px;
+  background:linear-gradient(160deg,rgba(26,28,38,.80),rgba(8,9,14,.74));border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.10);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.ig-sobre .cn-plano{position:absolute;left:0;top:0}
+.ig-sobre .cn-tit{top:44px;font-size:40px;color:#f4f4f6}
+.ig-sobre .cn-w{color:rgba(255,255,255,.32)}
+.ig-sobre .cn-chip{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+
+/* versículo */
+.ig-vs{position:absolute;z-index:8}
+.ig-vs>.in{position:relative;padding:34px 40px 38px 52px;border-radius:30px;overflow:hidden;color:#f4f4f6;
+  background:linear-gradient(160deg,rgba(26,28,38,.82),rgba(8,9,14,.76));border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.10);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ig-vb{position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--destaque,#1d7cf2);box-shadow:0 0 24px var(--destaque,#1d7cf2);transform-origin:50% 0}
+.ig-vr{display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;letter-spacing:-.01em;color:var(--destaque,#1d7cf2);margin-bottom:16px}
+.ig-vr b{font-weight:800}
+.ig-vi{display:inline-flex;color:var(--destaque,#1d7cf2)}
+.ig-vv{font-size:20px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;margin-left:4px}
+.ig-vt{margin:0;font-weight:700;line-height:1.18;letter-spacing:-.015em;color:#fff;text-shadow:0 0 26px rgba(255,255,255,.18)}
+.ig-vw{display:inline-block;margin-right:.24em}
+
+/* série / mensagem (lower third) */
+.ig-se{position:absolute;z-index:8}
+.ig-sc{display:flex;gap:22px;align-items:stretch;padding:24px 36px 26px 26px;border-radius:24px;width:max-content;max-width:640px;
+  background:linear-gradient(160deg,rgba(26,28,38,.80),rgba(8,9,14,.74));border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 70px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ig-sl{display:block;width:6px;border-radius:3px;background:var(--destaque,#1d7cf2);box-shadow:0 0 18px var(--destaque,#1d7cf2);transform-origin:50% 0}
+.ig-sk{font-size:20px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
+.ig-sm{overflow:hidden;padding-bottom:4px}
+.ig-st{font-size:66px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff;text-shadow:0 0 26px rgba(255,255,255,.25)}
+.ig-ss{font-size:28px;font-weight:600;color:rgba(255,255,255,.88);margin-top:8px;line-height:1.22;max-width:500px}
+
+/* encerramento */
+.ig-fim{position:absolute;inset:0;z-index:14}
+.ig-fim>.in{position:absolute;inset:0}
+.ig-fv{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(6,7,12,.62),rgba(2,3,6,.86));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ig-fc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff}
+.ig-fl{max-width:260px;max-height:200px;object-fit:contain}
+.ig-fm{overflow:hidden;padding:0 10px 6px}
+.ig-fn{font-size:110px;font-weight:800;letter-spacing:-.035em;line-height:1;text-shadow:0 0 40px rgba(255,255,255,.30)}
+.ig-fu{display:block;width:260px;height:7px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--destaque,#1d7cf2),rgba(255,255,255,0));box-shadow:0 0 20px var(--destaque,#1d7cf2)}
+.ig-fi{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:600;color:rgba(255,255,255,.9)}
