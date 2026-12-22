@@ -3,8 +3,6 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
-fonts/
-logos/
 captura/node_modules/
 *.mp4
 *.mov
@@ -12,3 +10,4 @@ captura/node_modules/
 !sons/kit/*.wav
 projetos/
 .venv/
+logos/codex.png

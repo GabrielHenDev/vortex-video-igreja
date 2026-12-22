@@ -12,7 +12,7 @@
   },
   "_ajuda": "webcam: se a gravação é TELA + webcam num canto (ex.: OBS), troque por {\"x\":1467,\"y\":324,\"w\":453,\"h\":726} (px em 1920x1080); o zoom mantém a câmera parada por cima. fundo_gravacao = cor atrás da webcam. trechos_tela = [[ini, fim], ...] em segundos do vídeo cortado em que a tela aparece (null = o vídeo todo). rosto = centro do rosto na câmera cheia (px em 1920x1080): o bate() do kit de cenas dá zoom em volta dele, sem mexer o rosto. marca = o seu design system: cor de destaque das cenas e fonte (as cores e tamanhos finos ficam em estilo.css e cenas.css).",
   "igreja": {
-    "nome": "ICB Sinop",
+    "nome": null,
     "logo": null,
     "instagram": null,
     "serie": {
@@ -22,5 +22,5 @@
     "biblia": null,
     "cena_branca": false
   },
-  "_ajuda_igreja": "igreja: o que entra no vídeo. Campo null não aparece — nunca invente nome, @ ou versão da Bíblia. logo = caminho de um PNG dentro do projeto (ex.: midia/logo.png). instagram = sem @ ou com @. serie = título e subtítulo do slide da mensagem (cada corte pode passar os seus em cn.serie(...)). biblia = sigla da tradução (ex.: ARA) que aparece no card do versículo. cena_branca = true liga a cena branca de tela cheia (esconde o pregador; desligada por padrão)."
+  "_ajuda_igreja": "igreja: o que entra no vídeo. PREENCHA nome com o nome da SUA igreja (aparece na cartela final). Campo null não aparece — nunca invente nome, @ ou versão da Bíblia. logo = caminho de um PNG dentro do projeto (ex.: midia/logo.png). instagram = sem @ ou com @. serie = título e subtítulo do slide da mensagem (cada corte pode passar os seus em cn.serie(...)). biblia = sigla da tradução (ex.: ARA) que aparece no card do versículo. cena_branca = true liga a cena branca de tela cheia (esconde o pregador; desligada por padrão)."
 }

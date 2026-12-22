@@ -2,7 +2,39 @@
 
 **Edição de cortes de pregação com IA, dentro do Claude Code** — uma versão do [Vórtex Edição de Vídeo](https://github.com/matheustillimt-tech/vortex-edicao) (MIT © Grupo Vórtex) ajustada para igreja e para Windows.
 
-O que muda em relação ao original:
+Você entrega o corte da pregação (MP4) e pede em português; a IA transcreve, escolhe as frases fortes, monta os textos animados ao lado do pregador, o card do versículo, o título da mensagem, a trilha e os efeitos, e entrega o vídeo pronto.
+
+## Começo rápido (primeira vez)
+
+**1. Instale os programas** (uma vez). No Windows, abra o PowerShell e rode:
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id OpenJS.NodeJS
+winget install -e --id Gyan.FFmpeg
+winget install -e --id Python.Python.3.12
+```
+
+No mac: `brew install git node ffmpeg python`. Depois instale o **[Claude Code](https://claude.com/claude-code)** (precisa de uma conta Claude) e feche/abra o terminal.
+
+**2. Baixe o Vórtex Igreja como skill do Claude Code** — no Windows, abra o **Git Bash** (vem com o Git):
+
+```bash
+git clone https://github.com/GabrielHenDev/vortex-video-igreja.git ~/.claude/skills/vortex-igreja
+bash ~/.claude/skills/vortex-igreja/instalar.sh
+```
+
+O instalador confere os programas, cria o ambiente Python e baixa o modelo de transcrição em português (~640 MB, só na primeira vez; o primeiro render baixa também o Chrome do HyperFrames, ~570 MB). Sons, trilha, fontes e ícones já vêm no repositório.
+
+**3. Use.** Abra o Claude Code na pasta onde estão os seus cortes e peça:
+
+> edita esse corte de culto: `Corte 1.mp4`. A igreja é a *Nome da Igreja*, Instagram @suaigreja, logo em `logo.png`, Bíblia ARA.
+
+Nome, @, logo e versão da Bíblia só aparecem no vídeo se você informar — a IA nunca inventa. Antes de editar ela mostra o plano (quais textos, em que frase) pra você aprovar. O vídeo sai em `~/vortex-igreja-projetos/<nome>/renders/`.
+
+**Computador:** 8 GB de RAM ou mais. Num i3 com 4 núcleos, um corte de 40 s leva uns 3 a 4 minutos pra renderizar.
+
+## O que muda em relação ao original
 - **Modo igreja** ([`guia/IGREJA.md`](guia/IGREJA.md)): o pregador **nunca some**. A cena branca de tela cheia vem desligada e no lugar dela entra a `cena_sobre` (painel de vidro escuro por cima do vídeo, no lado livre). Componentes novos: `versiculo` (card com referência e trecho), `serie` (título e subtítulo do slide da mensagem), `encerramento` (nome da igreja sobre o vídeo escurecido) e `bate_em` (zoom seco no rosto medido naquele segundo, porque o pregador anda pelo palco).
 - **Configuração da igreja** no `config.json` (`"igreja"`): nome, logo, instagram, série, tradução da Bíblia e a chave `cena_branca`. Campo null não aparece no vídeo.
 - **Windows (Git Bash) sem remendo**, e continua funcionando no mac e no Linux: detecção do Python de verdade (o `python3` do Windows costuma ser o atalho da Store), `.venv/Scripts` ou `.venv/bin` pelo `py.sh`, todos os arquivos lidos e gravados em UTF-8, `npx.cmd` no Windows e HyperFrames com versão fixa (`hyperframes@0.10.63`).
@@ -158,7 +190,8 @@ Já vêm no repositório; o `instalar.sh` só gera de novo se a pasta estiver va
 ## Créditos e licenças
 
 - **Baseado no [Vórtex Edição de Vídeo](https://github.com/matheustillimt-tech/vortex-edicao)**, MIT © Grupo Vórtex (veja `LICENSE`, mantida como no original). As mudanças do modo igreja e de Windows seguem a mesma licença MIT.
-- [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0), [GSAP](https://gsap.com), fonte [Inter](https://rsms.me/inter/) (OFL) e ícones [Simple Icons](https://simpleicons.org) (CC0), todos baixados na instalação.
+- [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0) e [GSAP](https://gsap.com) são baixados na hora de renderizar.
+- Fonte [Inter](https://rsms.me/inter/) (OFL, licença em `fonts/OFL-Inter.txt`) e ícones [Simple Icons](https://simpleicons.org) (CC0) vêm incluídos em `fonts/` e `logos/`; o ícone do Codex é baixado na instalação.
 - As logos de empresas pertencem aos seus donos. Use-as só pra se referir ao produto de que você está falando.
-- Nenhum som ou imagem de terceiros vem no repositório: os efeitos e a trilha são gerados por código.
+- Os efeitos e a trilha em `sons/kit/` foram gerados por código (sem direitos de terceiros).
 - B-roll do [Pexels](https://www.pexels.com/license/) segue a licença do Pexels (uso grátis, crédito recomendado); o script só baixa pra sua máquina.
